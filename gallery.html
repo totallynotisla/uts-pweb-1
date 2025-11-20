@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="id">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Galeri Budaya Riau</title>
+
+		<!-- Bootstrap -->
+		<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+		<!-- Google Font -->
+		<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+		<link rel="stylesheet" href="global.css" />
+
+		<style>
+			#hero {
+				background-color: var(--color-footer-bg);
+				padding: 4rem 0;
+				margin-top: 60px;
+			}
+
+			#hero h1 {
+				font-size: 2.5rem;
+				margin-bottom: 0.5rem;
+			}
+
+			#hero p {
+				color: var(--color-muted);
+				font-size: 1rem;
+			}
+
+			.gallery-grid {
+				display: grid;
+				grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+				gap: 1.5rem;
+				margin-top: 2rem;
+			}
+
+			.gallery-item {
+				overflow: hidden;
+				border-radius: 4px;
+				box-shadow: var(--shadow-soft);
+				transition: all 0.3s ease;
+				aspect-ratio: 1;
+				cursor: pointer;
+			}
+
+			.gallery-item:hover {
+				box-shadow: 0 8px 16px rgba(0, 0, 0, 0.12);
+				transform: scale(1.02);
+			}
+
+			.gallery-item img {
+				width: 100%;
+				height: 100%;
+				object-fit: cover;
+				display: block;
+			}
+
+			.lightbox {
+				display: none;
+				position: fixed;
+				top: 0;
+				left: 0;
+				width: 100%;
+				height: 100%;
+				background-color: rgba(0, 0, 0, 0.8);
+				z-index: 1000;
+				justify-content: center;
+				align-items: center;
+			}
+
+			.lightbox.active {
+				display: flex;
+			}
+
+			.lightbox-content {
+				position: relative;
+				max-width: 90%;
+				max-height: 90%;
+				display: flex;
+				justify-content: center;
+				align-items: center;
+			}
+
+			.lightbox-img {
+				max-width: 100%;
+				max-height: 100%;
+				object-fit: contain;
+			}
+
+			.lightbox-prev,
+			.lightbox-next,
+			.lightbox-close {
+				position: absolute;
+				top: 50%;
+				transform: translateY(-50%);
+				background-color: rgba(255, 255, 255, 0.8);
+				border: none;
+				padding: 1rem;
+				font-size: 1.5rem;
+				cursor: pointer;
+			}
+
+			.lightbox-prev {
+				left: 1rem;
+			}
+
+			.lightbox-next {
+				right: 1rem;
+			}
+
+			.lightbox-close {
+				top: 1rem;
+				right: 1rem;
+			}
+
+			@media (max-width: 768px) {
+				#hero h1 {
+					font-size: 2rem;
+				}
+
+				.gallery-grid {
+					grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+				}
+			}
+
+			@media (max-width: 576px) {
+				.gallery-grid {
+					grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+					gap: 1rem;
+				}
+			}
+		</style>
+	</head>
+
+	<body>
+		<!-- NAVBAR -->
+		<nav class="navbar navbar-expand-lg sticky-top">
+			<div class="container">
+				<a class="navbar-brand" href="index.html">Kebudayaan Riau</a>
+
+				<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+					<span class="navbar-toggler-icon"></span>
+				</button>
+
+				<div class="collapse navbar-collapse justify-content-end" id="nav">
+					<ul class="navbar-nav gap-3">
+						<li class="nav-item">
+							<a class="nav-link" href="index.html">Beranda</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="budaya.html">Budaya</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link active" href="gallery.html">Galeri</a>
+						</li>
+						<li class="nav-item">
+							<a class="nav-link" href="artikel.html">Artikel</a>
+						</li>
+					</ul>
+				</div>
+			</div>
+		</nav>
+
+		<!-- HERO -->
+		<section id="hero">
+			<div class="container">
+				<h1>Galeri Budaya Riau</h1>
+				<p>Koleksi visual dari warisan budaya dan tradisi Riau</p>
+			</div>
+		</section>
+
+		<!-- GALLERY -->
+		<section>
+			<div class="container">
+				<div class="gallery-grid">
+					<!-- Gallery Item 1 -->
+					<div class="gallery-item" onclick="openLightbox(0)">
+						<img src="assets/selaso.webp" alt="Rumah Adat Selaso" />
+					</div>
+
+					<!-- Gallery Item 2 -->
+					<div class="gallery-item" onclick="openLightbox(1)">
+						<img src="assets/belah.webp" alt="Rumah Adat Belah Bubung" />
+					</div>
+
+					<div class="gallery-item" onclick="openLightbox(2)">
+						<img src="assets/melayu.webp" alt="Rumah Adat Melayu" />
+					</div>
+
+					<div class="gallery-item" onclick="openLightbox(3)">
+						<img src="assets/bd-rmh.png" alt="Rumah Adat Riau" />
+					</div>
+
+					<div class="gallery-item" onclick="openLightbox(4)">
+						<img src="assets/bd-bhs.webp" alt="Bahasa Adat Riau" />
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- Lightbox modal -->
+		<div id="lightbox" class="lightbox">
+			<div class="lightbox-content">
+				<button class="lightbox-prev" onclick="prevImage()">&#10094;</button>
+				<img id="lightbox-img" class="lightbox-img" src="/placeholder.svg" alt="" />
+				<button class="lightbox-next" onclick="nextImage()">&#10095;</button>
+				<button class="lightbox-close" onclick="closeLightbox()">&times;</button>
+			</div>
+		</div>
+
+		<!-- FOOTER -->
+		<footer>
+			<div class="container">
+				<p>&copy; <span id="year"></span> Kebudayaan Riau — Semua Hak Dilindungi</p>
+			</div>
+		</footer>
+
+		<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+		<script src="global.js"></script>
+		<!-- Lightbox script -->
+		<script>
+			let currentIndex = 0;
+			const galleryImages = document.querySelectorAll(".gallery-item img");
+			const lightbox = document.getElementById("lightbox");
+			const lightboxImg = document.getElementById("lightbox-img");
+
+			function openLightbox(index) {
+				currentIndex = index;
+				lightboxImg.src = galleryImages[index].src;
+				lightboxImg.alt = galleryImages[index].alt;
+				lightbox.classList.add("active");
+				document.body.style.overflow = "hidden";
+			}
+
+			function closeLightbox() {
+				lightbox.classList.remove("active");
+				document.body.style.overflow = "auto";
+			}
+
+			function nextImage() {
+				currentIndex = (currentIndex + 1) % galleryImages.length;
+				lightboxImg.src = galleryImages[currentIndex].src;
+				lightboxImg.alt = galleryImages[currentIndex].alt;
+			}
+
+			function prevImage() {
+				currentIndex = (currentIndex - 1 + galleryImages.length) % galleryImages.length;
+				lightboxImg.src = galleryImages[currentIndex].src;
+				lightboxImg.alt = galleryImages[currentIndex].alt;
+			}
+
+			// Close lightbox with Escape key
+			document.addEventListener("keydown", (e) => {
+				if (e.key === "Escape") closeLightbox();
+				if (e.key === "ArrowRight") nextImage();
+				if (e.key === "ArrowLeft") prevImage();
+			});
+
+			// Close lightbox when clicking outside the image
+			lightbox.addEventListener("click", (e) => {
+				if (e.target === lightbox) closeLightbox();
+			});
+		</script>
+	</body>
+</html>

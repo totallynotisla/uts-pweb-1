@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="id">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Kebudayaan Riau</title>
+
+		<!-- Google Font: Poppins -->
+		<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+		<!-- Bootstrap -->
+		<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+		<link rel="stylesheet" href="global.css" />
+
+		<style>
+			/* HERO */
+			#hero {
+				min-height: 85vh;
+				display: flex;
+				align-items: center;
+				padding: 6rem 0 4rem 0;
+				position: relative;
+			}
+
+			#hero .hero-content h1 {
+				font-size: 3.5rem;
+				line-height: 1.2;
+				margin-bottom: 1.5rem;
+				max-width: 800px;
+			}
+
+			#hero .hero-content p {
+				font-size: 1.1rem;
+				color: var(--color-muted);
+				max-width: 600px;
+				margin-bottom: 2rem;
+				line-height: 1.8;
+			}
+
+			.btn-hero {
+				background-color: var(--color-accent);
+				color: #ffffff;
+				padding: 0.8rem 2rem;
+				font-weight: 500;
+				text-decoration: none;
+				display: inline-block;
+				border-radius: 4px;
+				transition: all 0.3s ease;
+			}
+
+			.btn-hero:hover {
+				background-color: var(--color-accent-light);
+				color: #ffffff;
+				text-decoration: none;
+			}
+
+			/* ABOUT SECTION */
+			#about {
+				background-color: var(--color-footer-bg);
+			}
+
+			.about-grid {
+				display: grid;
+				grid-template-columns: 1fr 1fr;
+				gap: 3rem;
+				align-items: center;
+			}
+
+			.about-content p {
+				color: var(--color-muted);
+				line-height: 1.8;
+				margin-bottom: 1rem;
+			}
+
+			/* MAP SECTION */
+			#map {
+				background-color: #ffffff;
+			}
+
+			.map-container {
+				border-radius: 4px;
+				overflow: hidden;
+				box-shadow: var(--shadow-soft);
+			}
+
+			@media (max-width: 768px) {
+				#hero .hero-content h1 {
+					font-size: 2.5rem;
+				}
+
+				.about-grid {
+					grid-template-columns: 1fr;
+					gap: 2rem;
+				}
+			}
+
+			@media (max-width: 576px) {
+				#hero {
+					padding: 4rem 0 2rem 0;
+				}
+
+				#hero .hero-content h1 {
+					font-size: 1.8rem;
+				}
+
+				#hero .hero-content p {
+					font-size: 1rem;
+				}
+
+				.btn-hero {
+					width: 100%;
+					text-align: center;
+				}
+			}
+		</style>
+	</head>
+	<body>
+		<!-- NAVBAR -->
+		<nav class="navbar navbar-expand-lg sticky-top">
+			<div class="container">
+				<a class="navbar-brand" href="index.html">Kebudayaan Riau</a>
+
+				<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+					<span class="navbar-toggler-icon"></span>
+				</button>
+
+				<div class="collapse navbar-collapse justify-content-end" id="nav">
+					<ul class="navbar-nav gap-3">
+						<li class="nav-item">
+							<a href="index.html" class="nav-link active">Beranda</a>
+						</li>
+						<li class="nav-item">
+							<a href="budaya.html" class="nav-link">Budaya</a>
+						</li>
+						<li class="nav-item">
+							<a href="gallery.html" class="nav-link">Galeri</a>
+						</li>
+						<li class="nav-item">
+							<a href="artikel.html" class="nav-link">Artikel</a>
+						</li>
+					</ul>
+				</div>
+			</div>
+		</nav>
+
+		<!-- HERO -->
+		<section id="hero">
+			<div class="container">
+				<div class="hero-content">
+					<h1>Menjelajahi Kekayaan Budaya Riau</h1>
+					<p>
+						Menyajikan rangkuman tradisi, kesenian, dan sejarah Melayu Riau dalam tampilan minimalis yang mudah dipahami oleh pelajar dan
+						masyarakat umum.
+					</p>
+					<a href="#about" class="btn-hero">Mulai Jelajahi</a>
+				</div>
+			</div>
+		</section>
+
+		<!-- ABOUT -->
+		<section id="about">
+			<div class="container">
+				<div class="mb-5">
+					<h2 class="section-title">Tentang Kebudayaan Riau</h2>
+					<p class="section-subtitle">
+						Riau dikenal sebagai salah satu pusat budaya Melayu di Indonesia, dengan warisan adat, bahasa, dan kesenian yang masih dijaga
+						hingga hari ini.
+					</p>
+				</div>
+
+				<div class="about-grid">
+					<div class="about-content">
+						<h3>Warisan Budaya yang Kaya</h3>
+						<p>
+							Kebudayaan Riau mencakup seni tari, musik tradisional, sastra lisan, dan upacara adat yang sarat makna. Setiap unsur
+							budaya menjadi bagian penting dari identitas masyarakat Melayu di wilayah ini. Warisan ini telah bertahan selama
+							berabad-abad dan terus dikembangkan oleh generasi berikutnya.
+						</p>
+					</div>
+					<div class="about-content">
+						<h3>Platform Pembelajaran</h3>
+						<p>
+							Website ini disusun secara sederhana sebagai pengantar untuk memahami budaya Riau. Informasi disajikan ringkas agar mudah
+							digunakan sebagai bahan belajar, tugas sekolah, maupun referensi umum. Kami berkomitmen untuk melestarikan dan
+							mempromosikan budaya Riau kepada generasi muda.
+						</p>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- MAP -->
+		<section id="map">
+			<div class="container">
+				<h2 class="section-title">Peta Provinsi Riau</h2>
+				<p class="section-subtitle mb-4">Berikut gambaran letak Provinsi Riau di Pulau Sumatra sebagai konteks geografis kebudayaannya.</p>
+
+				<div class="map-container">
+					<div class="ratio ratio-16x9">
+						<iframe
+							src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15937554.214779262!2d91.5!3d0.5!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31d0b8a1938647a3%3A0x3039d80b220cc60!2sRiau!5e0!3m2!1sid!2sid!4v1700000000000"
+							style="border: none"
+							loading="lazy"
+							referrerpolicy="no-referrer-when-downgrade"
+						></iframe>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- FOOTER -->
+		<footer>
+			<div class="container">
+				<p>&copy; <span id="year"></span> Kebudayaan Riau — Website statis untuk pembelajaran budaya.</p>
+			</div>
+		</footer>
+
+		<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+		<script src="global.js"></script>
+	</body>
+</html>
